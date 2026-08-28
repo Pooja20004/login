@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusAuth - Modern Login & Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+  <!-- Dynamic Background Glow Elements -->
+  <div class="glow-bg">
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+    <div class="glow-circle glow-3"></div>
+  </div>
+
+  <!-- Theme Toggle & Header Controls -->
+  <header class="top-nav">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <span class="brand-name">Nexus<span>Auth</span></span>
+    </div>
+    <div class="nav-actions">
+      <button id="themeToggle" class="icon-btn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+        <i class="fa-solid fa-sun light-icon"></i>
+        <i class="fa-solid fa-moon dark-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="auth-container">
+    <div class="auth-card">
+      <!-- Quick Demo Banner -->
+      <div class="demo-bar">
+        <span><i class="fa-solid fa-sparkles"></i> Testing?</span>
+        <button id="quickFillBtn" type="button" class="demo-btn">Autofill Demo Account</button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="auth-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="signin" role="tab" aria-selected="true">Sign In</button>
+        <button class="tab-btn" data-tab="signup" role="tab" aria-selected="false">Sign Up</button>
+      </nav>
+
+      <!-- ================= SIGN IN TAB ================= -->
+      <section id="signin" class="tab-content active" role="tabpanel">
+        <div class="card-header">
+          <h2>Welcome back</h2>
+          <p>Please enter your credentials to access your account.</p>
+        </div>
+
+        <!-- Social Auth -->
+        <div class="social-grid">
+          <button type="button" class="social-btn" title="Continue with Google">
+            <i class="fa-brands fa-google"></i>
+            <span>Google</span>
+          </button>
+          <button type="button" class="social-btn" title="Continue with GitHub">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+          </button>
+          <button type="button" class="social-btn" title="Continue with Apple">
+            <i class="fa-brands fa-apple"></i>
+            <span>Apple</span>
+          </button>
+        </div>
+
+        <div class="divider">
+          <span>or continue with email</span>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signinForm" novalidate>
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="signinEmail">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input 
+                type="email" 
+                id="signinEmail" 
+                name="email" 
+                placeholder="name@example.com" 
+                autocomplete="email" 
+                required 
+              />
+            </div>
+            <span class="error-msg" id="signinEmailError"></span>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="signinPassword">Password</label>
+              <button type="button" class="link-btn" id="forgotPasswordLink">Forgot password?</button>
+            </div>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input 
+                type="password" 
+                id="signinPassword" 
+                name="password" 
+                placeholder="••••••••" 
+                autocomplete="current-password" 
+                required 
+              />
+              <button type="button" class="toggle-password" data-target="signinPassword" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye eye-show"></i>
+                <i class="fa-regular fa-eye-slash eye-hide"></i>
+              </button>
+            </div>
+            <span class="error-msg" id="signinPasswordError"></span>
+          </div>
+
+          <!-- Options Row -->
+          <div class="form-options">
+            <label class="checkbox-container">
+              <input type="checkbox" id="rememberMe" />
+              <span class="custom-checkbox"></span>
+              <span class="checkbox-label">Remember me for 30 days</span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn" id="signinSubmitBtn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <p>Don't have an account? <button type="button" class="switch-tab-btn" data-target="signup">Create an account</button></p>
+        </div>
+      </section>
+
+      <!-- ================= SIGN UP TAB ================= -->
+      <section id="signup" class="tab-content" role="tabpanel">
+        <div class="card-header">
+          <h2>Create an account</h2>
+          <p>Start your 14-day free trial. No credit card required.</p>
+        </div>
+
+        <!-- Social Auth -->
+        <div class="social-grid">
+          <button type="button" class="social-btn" title="Sign up with Google">
+            <i class="fa-brands fa-google"></i>
+            <span>Google</span>
+          </button>
+          <button type="button" class="social-btn" title="Sign up with GitHub">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+          </button>
+        </div>
+
+        <div class="divider">
+          <span>or sign up with email</span>
+        </div>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" novalidate>
+          <!-- Full Name Field -->
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-user input-icon"></i>
+              <input 
+                type="text" 
+                id="signupName" 
+                name="name" 
+                placeholder="John Doe" 
+                autocomplete="name" 
+                required 
+              />
+            </div>
+            <span class="error-msg" id="signupNameError"></span>
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="signupEmail">Work Email</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input 
+                type="email" 
+                id="signupEmail" 
+                name="email" 
+                placeholder="john@company.com" 
+                autocomplete="email" 
+                required 
+              />
+            </div>
+            <span class="error-msg" id="signupEmailError"></span>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input 
+                type="password" 
+                id="signupPassword" 
+                name="password" 
+                placeholder="At least 8 characters" 
+                autocomplete="new-password" 
+                required 
+              />
+              <button type="button" class="toggle-password" data-target="signupPassword" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye eye-show"></i>
+                <i class="fa-regular fa-eye-slash eye-hide"></i>
+              </button>
+            </div>
+
+            <!-- Password Strength Indicator -->
+            <div class="strength-meter-container" id="strengthContainer">
+              <div class="strength-bars">
+                <div class="bar bar-1"></div>
+                <div class="bar bar-2"></div>
+                <div class="bar bar-3"></div>
+                <div class="bar bar-4"></div>
+              </div>
+              <div class="strength-label">
+                <span>Strength:</span> <strong id="strengthText">None</strong>
+              </div>
+            </div>
+            <span class="error-msg" id="signupPasswordError"></span>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="form-group">
+            <label for="signupConfirmPassword">Confirm Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-shield-halved input-icon"></i>
+              <input 
+                type="password" 
+                id="signupConfirmPassword" 
+                name="confirmPassword" 
+                placeholder="Re-enter your password" 
+                autocomplete="new-password" 
+                required 
+              />
+              <button type="button" class="toggle-password" data-target="signupConfirmPassword" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye eye-show"></i>
+                <i class="fa-regular fa-eye-slash eye-hide"></i>
+              </button>
+            </div>
+            <span class="error-msg" id="signupConfirmPasswordError"></span>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="form-options">
+            <label class="checkbox-container">
+              <input type="checkbox" id="termsCheck" required />
+              <span class="custom-checkbox"></span>
+              <span class="checkbox-label">
+                I agree to the <a href="#" class="inline-link">Terms of Service</a> and <a href="#" class="inline-link">Privacy Policy</a>.
+              </span>
+            </label>
+            <span class="error-msg" id="termsError"></span>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn" id="signupSubmitBtn">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <p>Already have an account? <button type="button" class="switch-tab-btn" data-target="signin">Sign In</button></p>
+        </div>
+      </section>
+
+      <!-- ================= FORGOT PASSWORD TAB ================= -->
+      <section id="forgot" class="tab-content" role="tabpanel">
+        <div class="card-header">
+          <button type="button" class="back-link" id="backToSigninBtn">
+            <i class="fa-solid fa-arrow-left"></i> Back to sign in
+          </button>
+          <h2>Reset password</h2>
+          <p>Enter the email associated with your account and we'll send you a recovery link.</p>
+        </div>
+
+        <form id="forgotForm" novalidate>
+          <div class="form-group">
+            <label for="forgotEmail">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input 
+                type="email" 
+                id="forgotEmail" 
+                name="email" 
+                placeholder="name@example.com" 
+                autocomplete="email" 
+                required 
+              />
+            </div>
+            <span class="error-msg" id="forgotEmailError"></span>
+          </div>
+
+          <button type="submit" class="submit-btn" id="forgotSubmitBtn">
+            <span class="btn-text">Send Reset Link</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <p>Remember your password? <button type="button" class="switch-tab-btn" data-target="signin">Log in</button></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Security & Trust Badges -->
+    <footer class="auth-trust">
+      <div class="trust-item"><i class="fa-solid fa-lock"></i> 256-bit SSL Encryption</div>
+      <div class="trust-item"><i class="fa-solid fa-circle-check"></i> SOC-2 Certified</div>
+      <div class="trust-item"><i class="fa-solid fa-user-shield"></i> Privacy Protected</div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
